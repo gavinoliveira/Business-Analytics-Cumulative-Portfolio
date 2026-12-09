@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gavin Oliveira: Python and Data Analysis Portfolio</title>
+<meta name="claude:search" content="Portfolio of a business student's Python and data analysis work from an MGT 3100 course. Shows a final project on oil volatility and stock sector returns, regression models on nursing homes and hospitals, and a skills path from Python basics to machine learning. Styled like a Jupyter notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fa;--cell:#ffffff;--ink:#18212f;--muted:#566275;--line:#d5dce6;
+  --blue:#2457a6;--green:#1f7a52;--codebg:#eef2f7;--prompt-in:#2457a6;--prompt-out:#b4491f;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171f;--cell:#1a212c;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2b3544;
+  --blue:#7ea8ec;--green:#5fcf9b;--codebg:#141a23;--prompt-in:#7ea8ec;--prompt-out:#e8936a;}}
+:root[data-theme="dark"]{--bg:#12171f;--cell:#1a212c;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2b3544;--blue:#7ea8ec;--green:#5fcf9b;--codebg:#141a23;--prompt-in:#7ea8ec;--prompt-out:#e8936a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+nav{display:flex;gap:22px;flex-wrap:wrap;padding:22px 0;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(40px,8vw,68px);letter-spacing:-.02em}
+h2{font-size:30px;margin:64px 0 6px}
+h3{font-size:22px}
+.lede{font-size:19px;max-width:60ch;color:var(--muted);margin:16px 0 0}
+.sub{color:var(--muted);margin:0 0 22px;max-width:62ch}
+/* notebook cells */
+.cell{display:grid;grid-template-columns:64px 1fr;gap:0 10px;margin:14px 0}
+.prompt{font:500 13px/1.9 "IBM Plex Mono",monospace;text-align:right;color:var(--prompt-in);padding-top:14px}
+.prompt.out{color:var(--prompt-out)}
+.body{background:var(--cell);border:1px solid var(--line);border-radius:4px;padding:16px 20px;min-width:0}
+.body.plain{background:transparent;border:0;padding:6px 0}
+pre,code{font-family:"IBM Plex Mono",monospace}
+pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.65;background:var(--codebg);padding:14px 16px;border-radius:3px}
+code{font-size:.9em}
+.k{color:var(--blue)}.s{color:var(--green)}.c{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.tags li{font:400 13px "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:3px;padding:2px 9px;color:var(--muted)}
+.result{margin:14px 0 0;padding-left:18px}
+.result li{margin:4px 0}
+.fig{display:flex;flex-wrap:wrap;gap:28px;margin:16px 0 4px}
+.fig div{min-width:120px}
+.fig b{display:block;font:600 34px/1 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.fig span{font-size:14px;color:var(--muted)}
+/* path */
+.path{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.path li{position:relative;padding:0 0 22px 24px}
+.path li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.path b{font-weight:600}
+.path span{display:block;color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+footer{margin-top:70px;color:var(--muted);font-size:15px}
+@media (max-width:620px){.cell{grid-template-columns:1fr}.prompt{text-align:left;padding:0 0 4px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Sections">
+  <a href="#projects">Projects</a><a href="#path">Skills path</a><a href="#assignments">Assignments</a><a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <h1>Gavin Oliveira</h1>
+  <p class="sub" style="margin:10px 0 0;font-size:18px">Elon University, Elon, North Carolina. Expected graduation May 2029.</p>
+  <p class="lede">This portfolio presents work from MGT 3100, a business analytics course taught in Python. It covers data cleaning, statistical testing, visualization, and regression modeling, and includes a group research project on oil volatility and sector returns.</p>
+  <div class="cell">
+    <div class="prompt">In [1]:</div>
+    <div class="body"><pre><span class="k">import</span> pandas <span class="k">as</span> pd, numpy <span class="k">as</span> np
+<span class="k">from</span> scipy <span class="k">import</span> stats
+<span class="k">import</span> statsmodels.api <span class="k">as</span> sm
+<span class="k">import</span> matplotlib.pyplot <span class="k">as</span> plt, seaborn <span class="k">as</span> sns, plotly.express <span class="k">as</span> px
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> Pipeline</pre></div>
+  </div>
+  <div class="cell">
+    <div class="prompt out">Out [1]:</div>
+    <div class="body plain">
+      <div class="fig">
+        <div><b>20</b><span>notebooks</span></div>
+        <div><b>5</b><span>graded assignments</span></div>
+        <div><b>4</b><span>datasets analyzed</span></div>
+        <div><b>1</b><span>group research project</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<h2 id="projects">Projects</h2>
+<p class="sub">Three pieces of work that go beyond the exercises. Each one starts with a business question and ends with a recommendation.</p>
+
+<div class="cell">
+  <div class="prompt">In [2]:</div>
+  <div class="body">
+    <h3>Oil volatility and sector returns</h3>
+    <p class="sub" style="margin:6px 0 12px">Final project, group of three. Weekly data for an oil fund, eight sector ETFs and the S&amp;P 500, January 2019 to November 2026.</p>
+    <p><b>Question:</b> when oil prices get volatile, do stock sectors earn different returns, or do they just get riskier?</p>
+    <pre><span class="c"># oil volatility = std of last 4 weekly returns, annualized</span>
+returns = prices.pct_change() * <span class="k">100</span>
+<span class="c"># HighOilVol = 1 in the top 25% of weeks</span>
+model = smf.ols(<span class="s">"XLE ~ USO + SPY + HighOilVol + USO:HighOilVol"</span>, data=d).fit(cov_type=<span class="s">"HC1"</span>)</pre>
+    <ul class="result">
+      <li>Welch t-tests: no sector had a significantly different average return in high-volatility weeks (0 of 9).</li>
+      <li>Levene tests: every sector had higher variance in those weeks (9 of 9).</li>
+      <li>Regression: energy stocks move about 0.53% per 1% oil move (R² 0.52, market controlled). Other sectors barely react.</li>
+      <li>Robustness check: the weaker oil link in volatile weeks came from 4 extreme weeks in spring 2020 and March 2026, so we did not treat it as a real effect.</li>
+    </ul>
+    <ul class="tags"><li>pandas</li><li>scipy.stats</li><li>statsmodels</li><li>robust standard errors</li><li>matplotlib</li></ul>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="prompt">In [3]:</div>
+  <div class="body">
+    <h3>Does agency staffing predict nursing home deficiencies?</h3>
+    <p class="sub" style="margin:6px 0 12px">Regression case study on 240 nursing homes.</p>
+    <p>I cleaned text columns that should have been numbers, handled missing values (including a column missing for almost half the homes), explored correlations and ownership differences, then fit a model on an 80/20 train and test split.</p>
+    <pre>deficiency_score = <span class="k">29.08</span> + <span class="k">2.227</span> * agency_staff_pct</pre>
+    <ul class="result">
+      <li>Each extra point of agency staff share goes with about 2.2 more deficiency points (p &lt; 0.001).</li>
+      <li>R² of 0.35. Test RMSE of 21 points, so it works for flagging higher-risk homes but not for exact scores.</li>
+      <li>I stated the limit plainly: the result shows a link, not a cause.</li>
+    </ul>
+    <ul class="tags"><li>data cleaning</li><li>train_test_split</li><li>OLS regression</li><li>RMSE</li></ul>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="prompt">In [4]:</div>
+  <div class="body">
+    <h3>Hospital readmission: regression and machine learning</h3>
+    <p class="sub" style="margin:6px 0 12px">Two notebooks on the same 220-hospital dataset.</p>
+    <p>Part 1 uses statsmodels: correlation heatmap, encoding categories, and diagnostics (variance inflation factors and a Breusch-Pagan test). Part 2 rebuilds the model as a scikit-learn pipeline and compares train and test error.</p>
+    <pre>regression_pipeline = Pipeline([
+    (<span class="s">'scaler'</span>, StandardScaler()),
+    (<span class="s">'regressor'</span>, SGDRegressor(penalty=<span class="s">'l2'</span>, alpha=<span class="k">0.001</span>, random_state=<span class="k">42</span>))
+])</pre>
+    <ul class="tags"><li>scikit-learn Pipeline</li><li>StandardScaler</li><li>SGDRegressor</li><li>MAE and RMSE</li><li>L1 and L2 regularization</li><li>VIF</li></ul>
+  </div>
+</div>
+
+<h2 id="path">Skills path</h2>
+<p class="sub">The order in which each topic was covered, from fundamentals to modeling.</p>
+<ol class="path">
+  <li><b>Python basics</b><span>Variables, types, operators, comparisons, and/or/not.</span></li>
+  <li><b>Strings and lists</b><span>Indexing, slicing, string methods such as strip, title and replace, list methods such as count and index.</span></li>
+  <li><b>Tuples and dictionaries</b><span>Tuple unpacking and nested dictionary lookups.</span></li>
+  <li><b>NumPy arrays and conditionals</b><span>Whole-column arithmetic, slicing, sum and mean, if/elif/else logic.</span></li>
+  <li><b>Loops</b><span>for loops and range, used to repeat operations over lists of values.</span></li>
+  <li><b>pandas DataFrames</b><span>Reading Excel and CSV files, selecting, filtering and summarizing tables.</span></li>
+  <li><b>Data cleaning</b><span>Fixing types, removing duplicates, handling nulls, standardizing text, stripping $ and commas from prices.</span></li>
+  <li><b>Visualization</b><span>Choosing the chart for the question with matplotlib, seaborn and plotly.</span></li>
+  <li><b>Hypothesis testing</b><span>One-sample t-tests, z-tests, Mann-Whitney, Wilcoxon and Kruskal-Wallis, with confidence intervals.</span></li>
+  <li><b>Regression and machine learning</b><span>OLS, diagnostics, encoding, train and test splits, pipelines, regularization.</span></li>
+</ol>
+
+<h2 id="assignments">Assignments</h2>
+<p class="sub">Each assignment gave a business scenario and a raw data file, and required using only methods covered in class.</p>
+<div class="cell">
+  <div class="prompt"></div>
+  <div class="body scroll">
+    <table>
+      <thead><tr><th>Assignment</th><th>Scenario</th><th>What I did</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Brightpath Logistics AI tool survey</td><td>Cleaned dates, prices and inconsistent tool names. Calculated hours saved, annual value, and break-even hours per seat.</td></tr>
+        <tr><td>2</td><td>Ironwood Climbing Gym members</td><td>Nested dictionaries, tuple unpacking, usage tiers with conditionals, scan growth of 14.6% with NumPy.</td></tr>
+        <tr><td>3</td><td>Harborview Tours bookings</td><td>Audited and cleaned a booking export, calculated descriptive statistics and outliers, and joined two sheets to compare revenue by terminal.</td></tr>
+        <tr><td>4</td><td>Northfield Print Works jobs</td><td>Cleaned 140 print jobs, ran descriptive statistics, and visualized turnaround, price by client and press, and the sheets-to-price relationship.</td></tr>
+        <tr><td>5</td><td>Clinic visits</td><td>Tested clinic visit data against standards, using confidence intervals and choosing parametric or non-parametric tests based on distribution shape.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="cell">
+  <div class="prompt">In [5]:</div>
+  <div class="body">
+    <pre>quote_new = float(quote.replace(<span class="s">"$"</span>, <span class="s">""</span>).replace(<span class="s">","</span>, <span class="s">""</span>).strip())
+df[<span class="s">"client_type"</span>] = df[<span class="s">"client_type"</span>].str.strip().str.title()
+t_stat, p_val = stats.ttest_1samp(visits[<span class="s">"visit_minutes"</span>], popmean=<span class="k">30</span>)</pre>
+  </div>
+</div>
+
+<h2 id="contact">Contact</h2>
+<p class="sub">Open to internships and entry-level roles in analytics.</p>
+<ul class="tags" style="margin-top:0">
+  <li><a href="https://www.linkedin.com/in/gavinoliveira">LinkedIn</a></li>
+  <li><a href="mailto:gavinoliveira289@gmail.com">gavinoliveira289@gmail.com</a></li>
+</ul>
+<footer>Built from my MGT 3100 notebooks. Group project completed with Will Braun and Ryan Meeks.</footer>
+</main>
+</div>
+</body>
+</html>
